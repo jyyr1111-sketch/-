@@ -435,6 +435,13 @@ table.pl input.plin.q{width:72px}
   #pf tr.edit{display:block} #pf tr.edit td{display:block}
   #pf tr[data-i]:not(.edit) td .src,#pf tr[data-i]:not(.edit) td .star{display:none} /* 목표가 출처 표시는 종목을 누르면 보임 */
 }
+.xp-months{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.xp-months h3{width:100%;margin:0;font-size:.9rem;color:var(--sub)}
+.xpm{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink);font-size:.84rem;min-width:110px}
+.xpm b{font-size:.8rem;color:var(--sub);font-weight:500} .xpm small{font-size:.72rem;color:var(--accent)}
+.tag.xc{background:var(--panel2);color:var(--ink)}
+.xpm.on{border-color:var(--accent);background:var(--accent-soft)}
+#xp-tbl tr.paid .nmbtn,#xp-tbl tr.paid td.amt{opacity:.5;text-decoration:line-through}
 .fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .flc{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:11px 14px;font-size:.88rem}
 .flc .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -643,8 +650,17 @@ table.pl input.plin.q{width:72px}
           <button class="addrow" type="button" id="ex-add">+ 지출 항목 추가</button>
         </div>
       </div>
+      <section id="xp-box" style="margin-top:8px">
+        <h2>지출 계획서</h2>
+        <div class="atool"><button class="del" type="button" id="xp-prev" aria-label="이전 달">◀</button><select id="xp-month" aria-label="계획 월 선택"></select><button class="del" type="button" id="xp-next" aria-label="다음 달">▶</button><button class="del" type="button" id="xp-today">이번 달</button>
+          <select id="xp-cat" aria-label="분류"><option value="">분류 전체</option></select></div>
+        <div class="sum num" id="xp-sum"></div>
+        <div class="tbl-wrap"><table class="at num" id="xp-tbl"></table></div>
+        <button class="addrow" type="button" id="xp-add">+ 지출 계획 추가</button>
+        <div class="xp-months" id="xp-months"></div>
+      </section>
       <div class="toolbar"><span class="status" id="as-status"></span></div>
-      <p class="note">구분이 '저축'인 항목(적금·청약 등)은 돈이 자산으로 쌓이는 지출이라 소비와 나눠 보여줍니다. 금액은 입력하신 값 기준이며, 주식 포트폴리오 금액은 '내 포트폴리오' 탭의 현재 자산을 그대로 가져옵니다.</p>
+      <p class="note">지출 계획서는 앞으로 쓸 돈(집 매매·결혼·혼수·생활 등)을 달마다 적어 두는 곳이에요(기본은 이번 달, '전체 기간'으로 모아 보기 가능). 분류별 전체 합계를 누르면 그 분류만 전체 기간으로 보여줘요. 쓴 항목은 체크하면 '지출 완료'로 넘어가고, 날짜를 넣으면 날짜순으로 정렬돼요. 아래 달별 합계를 누르면 그 달로 이동해요. 구분이 '저축'인 항목(적금·청약 등)은 돈이 자산으로 쌓이는 지출이라 소비와 나눠 보여줍니다. 금액은 입력하신 값 기준이며, 주식 포트폴리오 금액은 '내 포트폴리오' 탭의 현재 자산을 그대로 가져옵니다.</p>
     </div>
   </div>
 </div>
@@ -1105,7 +1121,7 @@ function asStatus(t){$("as-status").textContent=t;}
 function asPersist(){
   clearTimeout(asTimer);
   asTimer=setTimeout(()=>{
-    const body={assets:AS.assets,months:AS.months,cur:AS.cur,incPF:AS.incPF,updated:new Date().toISOString()};
+    const body={assets:AS.assets,months:AS.months,cur:AS.cur,incPF:AS.incPF,plans:AS.plans||[],updated:new Date().toISOString()};
     if(asSaveTo==="db"){asStatus("저장 중…");asChain=asChain.then(()=>asRef.set(body)).then(()=>asStatus("내 계정에 저장됨")).catch(e=>asStatus("저장 실패: "+(e&&e.code||"오류")));}
     else if(asSaveTo==="ls"){try{localStorage.setItem("as-v1",JSON.stringify(body));asStatus("이 브라우저에 저장됨");}catch(e){asStatus("저장되지 않음 (새로고침하면 사라짐)");}}
     else asStatus("저장되지 않음 (새로고침하면 사라짐)");
@@ -1165,7 +1181,84 @@ function renderAS(onlySum){
   e+=`<tr class="tot"><td colspan="2">합계 <span class="tag sv">저축 ${won(sv)}</span> <span class="tag sp">소비 ${won(sp)}</span></td><td class="r">${won(eSum)}</td><td></td></tr>`;
   $("ex-tbl").innerHTML=e;
   $("as-incpf").checked=!!AS.incPF;
+  renderXP();
 }
+
+// ---------- 지출 계획서: 달마다 앞으로 쓸 돈 (AS.plans: {id,m:"YYYY-MM",d:일,n,v,t,memo,done}) ----------
+const ymNow=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
+const ymAdd=(k,n)=>{let [y,m]=k.split("-").map(Number);m+=n;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+"-"+String(m).padStart(2,"0");};
+let XPM=ymNow(), XPDEL=null;
+const XCATS=["집 매매","결혼","혼수","생활","기타"];
+const catOf=x=>x.c||"생활";
+function xpMonths(){const now=ymNow(),set=new Set((AS.plans||[]).map(x=>x.m));for(let i=0;i<12;i++)set.add(ymAdd(now,i));if(XPM!=="all")set.add(XPM);return [...set].sort();}
+function renderXP(){
+  if(!AS) return;
+  AS.plans=AS.plans||[];
+  const ms=xpMonths();
+  $("xp-month").innerHTML=`<option value="all"${XPM==="all"?" selected":""}>전체 기간</option>`+ms.map(m=>`<option value="${m}"${m===XPM?" selected":""}>${mLabel(m)}${m===ymNow()?" (이번 달)":""}</option>`).join("");
+  const cats=XCATS.concat([...new Set(AS.plans.map(catOf))].filter(c=>!XCATS.includes(c)));
+  const fc=$("xp-cat").value; $("xp-cat").innerHTML=`<option value="">분류 전체</option>`+cats.map(c=>`<option${c===fc?" selected":""}>${esc(c)}</option>`).join("");
+  const ALL=XPM==="all", lab=ALL?"전체 기간":mLabel(XPM);
+  const items=AS.plans.filter(x=>(ALL||x.m===XPM)&&(!fc||catOf(x)===fc)).sort((a,b)=>a.m===b.m?(a.d||99)-(b.d||99):a.m<b.m?-1:1);
+  const tot=items.reduce((a,x)=>a+(x.v||0),0), done=items.filter(x=>x.done).reduce((a,x)=>a+(x.v||0),0), sv=items.filter(x=>x.t==="저축").reduce((a,x)=>a+(x.v||0),0);
+  const byC={}; items.forEach(x=>{byC[catOf(x)]=(byC[catOf(x)]||0)+(x.v||0);});
+  $("xp-sum").innerHTML=`<div><small>${lab}${fc?" · "+esc(fc):""} 지출 계획 (${items.length}건)</small><b>${won(tot)}원</b></div>
+    ${fc?"":cats.filter(c=>byC[c]).map(c=>`<div><small>└ ${esc(c)}</small><b>${won(byC[c])}원</b></div>`).join("")}
+    <div><small>└ 소비</small><b class="up">${won(tot-sv)}원</b></div><div><small>└ 저축</small><b class="down">${won(sv)}원</b></div>
+    <div><small>지출 완료 (${items.filter(x=>x.done).length}/${items.length})</small><b>${won(done)}원</b></div><div><small>남은 지출</small><b>${won(tot-done)}원</b></div>`;
+  let h=`<tr><th style="width:26px" title="지출 완료">✓</th><th style="width:44px">날짜</th><th>항목</th><th class="r">금액</th></tr>`;
+  items.forEach(x=>{const op=ASOPEN==="p"+x.id, c=x.t==="저축"?"sv":"sp";
+    h+=`<tr class="${x.done?"paid ":""}${op?"open":""}"><td><input type="checkbox" class="pchk" data-p="${x.id}" data-k="done"${x.done?" checked":""} aria-label="${esc(x.n)} 지출 완료"></td>
+      <td class="muted">${ALL?(x.m.slice(0,4)!==ymNow().slice(0,4)?x.m.slice(2,4)+"년 ":"")+(+x.m.slice(5))+"월"+(x.d?" "+x.d+"일":""):x.d?(+XPM.slice(5))+"/"+x.d:"-"}</td>
+      <td><button class="nmbtn" data-popen="${x.id}" aria-expanded="${op}">${esc(x.n)||"(이름 없음)"}</button><small class="tag xc" style="margin-left:4px">${esc(catOf(x))}</small>${x.t==="저축"?`<small class="tag sv" style="margin-left:3px">저축</small>`:""}${x.memo?`<small class="muted" style="display:block;font-size:.76rem">${esc(x.memo)}</small>`:""}</td>
+      <td class="r amt">${won(x.v||0)}</td></tr>`;
+    if(op) h+=`<tr class="edit"><td colspan="4"><div class="eg">
+      <label>항목명<input class="an" data-p="${x.id}" data-k="n" value="${esc(x.n)}"></label>
+      <label>금액<input class="av" inputmode="numeric" data-p="${x.id}" data-k="v" value="${x.v?won(x.v):""}"></label>
+      <label>날짜(일)<input inputmode="numeric" data-p="${x.id}" data-k="d" value="${x.d||""}" placeholder="예) 25"></label>
+      <label>분류<select data-p="${x.id}" data-k="c">${cats.map(c=>`<option${c===catOf(x)?" selected":""}>${esc(c)}</option>`).join("")}</select></label>
+      <label>구분<select data-p="${x.id}" data-k="t">${["소비","저축"].map(t=>`<option${t===(x.t||"소비")?" selected":""}>${t}</option>`).join("")}</select></label>
+      <label>월 옮기기<select data-p="${x.id}" data-k="m">${ms.map(m=>`<option value="${m}"${m===x.m?" selected":""}>${mLabel(m)}</option>`).join("")}</select></label>
+      <label style="grid-column:1/-1">메모<input data-p="${x.id}" data-k="memo" value="${esc(x.memo||"")}" placeholder="예) 카드 할부 3/6회차"></label>
+      <button class="del${XPDEL===x.id?" confirm":""}" data-pdel="${x.id}">${XPDEL===x.id?"한 번 더 누르면 삭제":"계획 삭제"}</button>
+      <button class="del" data-pcopy="${x.id}">다음 달에도 넣기</button></div></td></tr>`;
+  });
+  if(!items.length) h+=`<tr><td colspan="4" class="muted" style="text-align:left">${lab}${fc?" · "+esc(fc):""}에 적어 둔 지출 계획이 없어요. 아래 버튼으로 추가해 주세요.</td></tr>`;
+  else h+=`<tr class="tot"><td colspan="3">합계 <span class="tag sp">남은 ${won(tot-done)}</span></td><td class="r">${won(tot)}</td></tr>`;
+  $("xp-tbl").innerHTML=h;
+  // 달별 합계 (계획이 있는 달)
+  const byM={}; AS.plans.forEach(x=>{(byM[x.m]=byM[x.m]||[0,0])[0]+=x.v||0; if(!x.done) byM[x.m][1]+=x.v||0;});
+  const ks=Object.keys(byM).sort();
+  // 분류별 전체 합계 (모든 달)
+  const cAll={}; AS.plans.forEach(x=>{const c=catOf(x);(cAll[c]=cAll[c]||[0,0])[0]+=x.v||0;if(!x.done)cAll[c][1]+=x.v||0;});
+  const cks=cats.filter(c=>cAll[c]);
+  $("xp-months").innerHTML=(cks.length?`<h3>분류별 전체 합계 (모든 달)</h3>`+cks.map(c=>`<button type="button" class="xpm${c===fc?" on":""}" data-xpc="${esc(c)}"><b>${esc(c)}</b><span class="num">${won(cAll[c][0])}원</span>${cAll[c][1]!==cAll[c][0]?`<small class="num">남은 ${won(cAll[c][1])}</small>`:""}</button>`).join(""):"")
+    +(ks.length?`<h3>달별 계획 합계</h3>`+ks.map(m=>`<button type="button" class="xpm${m===XPM?" on":""}" data-xpm="${m}"><b>${mLabel(m)}</b><span class="num">${won(byM[m][0])}원</span>${byM[m][1]&&byM[m][1]!==byM[m][0]?`<small class="num">남은 ${won(byM[m][1])}</small>`:""}</button>`).join(""):"");
+}
+function xpFind(id){return (AS.plans||[]).find(x=>x.id===id);}
+$("xp-tbl").addEventListener("change",e=>{
+  const t=e.target, k=t.dataset.k, x=t.dataset.p&&xpFind(t.dataset.p); if(!k||!x) return;
+  if(k==="done") x.done=t.checked;
+  else if(k==="v"){const v=Number(String(t.value).replace(/[^\d]/g,""));x.v=v>0?v:0;}
+  else if(k==="d"){const v=Number(String(t.value).replace(/[^\d]/g,""));x.d=v>=1&&v<=31?v:null;}
+  else if(k==="m"){x.m=t.value;XPM=t.value;}
+  else x[k]=t.value;
+  renderXP(); asPersist();
+});
+$("xp-tbl").addEventListener("click",e=>{
+  const d=e.target.dataset;
+  if(d.popen){ASOPEN=ASOPEN==="p"+d.popen?null:"p"+d.popen;XPDEL=null;renderXP();return;}
+  if(d.pdel){if(XPDEL!==d.pdel){XPDEL=d.pdel;renderXP();return;} AS.plans=AS.plans.filter(x=>x.id!==d.pdel);XPDEL=null;ASOPEN=null;renderXP();asPersist();return;}
+  if(d.pcopy){const x=xpFind(d.pcopy);if(!x)return;const nx={...x,id:"xp"+Date.now().toString(36),m:ymAdd(x.m,1),done:false};AS.plans.push(nx);asStatus(`${x.n}을(를) ${mLabel(nx.m)}에도 넣었어요`);renderXP();asPersist();}
+});
+$("xp-add").addEventListener("click",()=>{const x={id:"xp"+Date.now().toString(36),m:XPM==="all"?ymNow():XPM,d:null,n:"새 지출",v:0,t:"소비",c:$("xp-cat").value||"생활",memo:"",done:false};if(XPM==="all")XPM=x.m;(AS.plans=AS.plans||[]).push(x);ASOPEN="p"+x.id;renderXP();asPersist();document.querySelector('#xp-tbl input.an')?.select();});
+$("xp-month").addEventListener("change",e=>{XPM=e.target.value;ASOPEN=null;XPDEL=null;renderXP();});
+$("xp-prev").addEventListener("click",()=>{XPM=ymAdd(XPM==="all"?ymNow():XPM,-1);ASOPEN=null;renderXP();});
+$("xp-next").addEventListener("click",()=>{XPM=ymAdd(XPM==="all"?ymNow():XPM,1);ASOPEN=null;renderXP();});
+$("xp-today").addEventListener("click",()=>{XPM=ymNow();ASOPEN=null;renderXP();});
+$("xp-months").addEventListener("click",e=>{const b=e.target.closest("[data-xpm]");if(b){XPM=b.dataset.xpm;ASOPEN=null;renderXP();return;}
+  const c=e.target.closest("[data-xpc]");if(c){const v=c.dataset.xpc;$("xp-cat").value=$("xp-cat").value===v?"":v;XPM="all";ASOPEN=null;renderXP();}});
+$("xp-cat").addEventListener("change",()=>{ASOPEN=null;renderXP();});
 function asEdit(e){
   const t=e.target, k=t.dataset.k; if(!k) return;
   const isA=t.dataset.a!=null, i=+(isA?t.dataset.a:t.dataset.e); if(isNaN(i)) return;
@@ -1217,7 +1310,7 @@ async function initAS(){
   // 저장소에서 받은 데이터는 읽기 전용이라 복사해서 사용
   if(data) data=JSON.parse(JSON.stringify(data));
   const d=JSON.parse(JSON.stringify(AS_DEFAULT));
-  AS={assets:Array.isArray(data&&data.assets)?data.assets:d.assets, months:(data&&data.months&&Object.keys(data.months).length)?data.months:d.months, incPF:data&&data.incPF!=null?data.incPF:d.incPF};
+  AS={assets:Array.isArray(data&&data.assets)?data.assets:d.assets, months:(data&&data.months&&Object.keys(data.months).length)?data.months:d.months, incPF:data&&data.incPF!=null?data.incPF:d.incPF, plans:Array.isArray(data&&data.plans)?data.plans:[]};
   AS.cur=(data&&data.cur&&AS.months[data.cur])?data.cur:Object.keys(AS.months).sort().pop();
   asStatus(asSaveTo==="db"?"내 계정에 저장됨":asSaveTo==="ls"?"이 브라우저에 저장됨":"저장되지 않음 (새로고침하면 사라짐)");
   $("as-loading").hidden=true; $("as-body").hidden=false; renderAS();
