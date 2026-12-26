@@ -4,101 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>문현 한화꿈에그린 리모델링 사진 모음</title>
-<meta name="claude:search" content="부산 남구 문현동 한화꿈에그린 아파트의 리모델링·인테리어 사진을 찾기 위한 링크 모음 페이지. 네이버 블로그, 인스타그램 해시태그, 오늘의집, 유튜브, 카페 검색 바로가기와 단지 정보, 같은 브랜드·인근 단지 시공 사례 링크를 정리했다.">
+<meta name="claude:search" content="부산 남구 문현동 한화꿈에그린 아파트 리모델링·인테리어 사진 갤러리. 네이버 블로그 시공 후기에서 모은 사진 150장을 게시글별로 묶어 보여주고, 사진을 누르면 크게 보며 원문 블로그로 이동할 수 있다. 평면도, 업체별 필터, 검색 바로가기 포함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#e3e7eb,#262d35);--card:light-dark(#f5f7f9,#171d23);--y:#ffd84a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#e3e7eb,#262d35);--card:light-dark(#f3f5f7,#181e24);--y:#ffd84a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Manrope",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-header{padding:44px 0 28px;border-bottom:1px solid var(--line)}
-h1{font:800 clamp(30px,5vw,48px)/1.1 "Manrope","Noto Sans KR",sans-serif;margin:0 0 14px}
-h2{font:700 24px/1.25 "Manrope","Noto Sans KR",sans-serif;margin:0 0 6px}
-.lede{max-width:68ch;color:var(--mute);margin:0}
-.note{display:inline-block;background:var(--y);color:#101418;padding:10px 14px;margin-top:18px;font-weight:500;max-width:70ch}
-section{padding:36px 0;border-bottom:1px solid var(--line)}
-.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.go{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none;min-height:44px}
-.go:hover,.go:focus-visible{border-color:var(--ink);outline:none}
-.go b{font-weight:700}
-.go span{color:var(--mute);font-size:14px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.fact{padding:14px 0;border-top:2px solid var(--ink)}
-.fact b{display:block;font:800 28px/1.1 "Manrope",sans-serif}
-.fact span{color:var(--mute);font-size:14px}
-ul.refs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-ul.refs li{padding:14px 0;border-top:1px solid var(--line)}
-ul.refs a{font-weight:700}
-.tag{font-size:13px;color:var(--mute);margin-inline-start:6px}
-footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+header{padding:36px 0 22px}
+h1{font:800 clamp(28px,5vw,46px)/1.1 "Manrope","Noto Sans KR",sans-serif;margin:0 0 12px}
+h2{font:700 20px/1.35 "Noto Sans KR",sans-serif;margin:0}
+.lede{max-width:70ch;color:var(--mute);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0}
+.stats b{font:800 30px/1 "Manrope",sans-serif;display:block}
+.stats span{color:var(--mute);font-size:14px}
+.stats div:first-child b{background:var(--y);color:#101418;padding:2px 8px}
+.hero{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:6px;margin-top:24px}
+.hero img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+.hero img:first-child{grid-row:span 2}
+@media(max-width:640px){.hero{grid-template-columns:1fr 1fr;grid-template-rows:200px 120px 120px}.hero img:first-child{grid-column:span 2;grid-row:auto}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+.bar{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.bar button{flex:none;font:500 14px "Noto Sans KR",sans-serif;padding:0 14px;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar button:focus-visible,.go:focus-visible,.post a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.post{padding:28px 0;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.meta small{color:var(--mute);font-size:14px}
+.meta a{font-size:14px;font-weight:700;white-space:nowrap}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.g button{padding:0;border:0;background:var(--card);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.g button:hover img{transform:scale(1.04)}
+.g.plan button{aspect-ratio:auto;background:#fff}.g.plan img{object-fit:contain;height:auto}
+@media(max-width:480px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#lb{position:fixed;inset:0;background:rgba(8,10,12,.94);display:none;z-index:20;color:#fff;flex-direction:column}
+#lb.on{display:flex}
+#lb figure{flex:1;margin:0;display:flex;align-items:center;justify-content:center;padding:56px 56px 8px;min-height:0}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb .cap{padding:10px 18px 18px;text-align:center;font-size:14px}
+#lb .cap a{color:var(--y);font-weight:700}
+#lb .x,#lb .pv,#lb .nx{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:48px;height:48px;border-radius:24px;font-size:22px;cursor:pointer}
+#lb .x{top:10px;right:10px}#lb .pv{left:8px;top:50%}#lb .nx{right:8px;top:50%}
+.links{padding:32px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.go{display:block;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.go b{display:block}.go span{color:var(--mute);font-size:14px}
+footer{padding:24px 0 48px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.g img{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="w">
 <h1>문현 한화꿈에그린 리모델링 사진 모음</h1>
-<p class="lede">부산 남구 문현동 한화꿈에그린(2006년 준공, 238세대, 34·35평)의 리모델링 사진을 찾을 수 있는 곳을 한 페이지에 모았습니다.</p>
-<p class="note">웹 검색으로 찾아봤지만, 이 단지 실제 시공 사진이 올라온 공개 글은 찾지 못했습니다. 인스타그램과 네이버 블로그는 이 환경에서 직접 열리지 않아서, 아래 바로가기 버튼을 누르면 해당 검색 결과가 바로 열리도록 해 두었습니다.</p>
+<p class="lede">부산 남구 문현동 한화꿈에그린(2006년 준공, 34·35평)의 리모델링 사진을 네이버 블로그 시공 후기에서 모아 게시글별로 정리했습니다. 사진을 누르면 크게 보이고, 원문으로 갈 수 있습니다.</p>
+<div class="stats" id="stats"></div>
+<div class="hero" id="hero"></div>
 </div></header>
 
-<section><div class="w">
-<h2>바로 검색하기</h2>
-<p class="sub">누르면 각 사이트에서 이 단지 검색 결과가 열립니다. 사진은 네이버 블로그와 인스타그램 해시태그에 가장 많을 가능성이 높습니다.</p>
+<nav><div class="w"><div class="bar" id="bar"></div></div></nav>
+
+<main class="w" id="list"><p style="padding:30px 0;color:var(--mute)">사진 불러오는 중…</p></main>
+
+<section class="links"><div class="w">
+<h2>더 찾아보기</h2>
+<p class="lede">인스타그램은 로그인 없이는 사진을 가져올 수 없어서, 아래 링크로 직접 확인해 주세요.</p>
 <div class="grid" id="go"></div>
 </div></section>
 
-<section><div class="w">
-<h2>단지 정보</h2>
-<p class="sub">평면이 34평형과 35평형 두 가지라서, 다른 집 사례를 볼 때 평형을 맞춰 보면 구조 참고가 쉽습니다.</p>
-<div class="facts">
-<div class="fact"><b>2006</b><span>준공 (한화건설)</span></div>
-<div class="fact"><b>238</b><span>세대 · 3개동 · 최고 35층</span></div>
-<div class="fact"><b>34·35평</b><span>전용 84.87㎡ / 84.89㎡</span></div>
-<div class="fact"><b>201</b><span>35평형 세대 수 (가장 많음)</span></div>
+<footer><div class="w">2026년 12월 26일 네이버 검색 기준. 사진 저작권은 각 블로그 게시자에게 있으며, 개인 참고용으로 모았습니다. 다른 사람과 공유할 때는 원문 링크로 공유해 주세요.</div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<button class="x" id="lbx" aria-label="닫기">✕</button>
+<button class="pv" id="lbp" aria-label="이전 사진">‹</button>
+<button class="nx" id="lbn" aria-label="다음 사진">›</button>
+<figure><img id="lbi" alt=""></figure>
+<div class="cap" id="lbc"></div>
 </div>
-<p class="sub" style="margin-top:16px">출처: <a href="https://hogangnono.com/apt/2Dd44">호갱노노</a>, <a href="https://seonsu.ai/complex/33036-%EB%AC%B8%ED%98%84%EB%8F%99-%ED%95%9C%ED%99%94%EA%BF%88%EC%97%90%EA%B7%B8%EB%A6%B0">선수AI</a></p>
-</div></section>
-
-<section><div class="w">
-<h2>참고할 만한 다른 사례</h2>
-<p class="sub">이 단지는 아니지만, 문현동 인근 단지나 같은 한화꿈에그린 브랜드의 30평대 시공 사례입니다.</p>
-<ul class="refs" id="refs"></ul>
-</div></section>
-
-<footer><div class="w">2026년 12월 기준 웹 검색 결과로 정리했습니다. 사진 저작권은 각 게시자에게 있습니다.</div></footer>
 
 <script>
 {
-const q='문현 한화꿈에그린 인테리어';
-const e=encodeURIComponent;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const e=encodeURIComponent,q='문현 한화꿈에그린 인테리어';
 const go=[
-['네이버 블로그','"문현 꿈에그린 인테리어" 블로그 검색','https://search.naver.com/search.naver?where=blog&query='+e(q)],
-['네이버 블로그 (리모델링)','"문현동 한화꿈에그린 리모델링"','https://search.naver.com/search.naver?where=blog&query='+e('문현동 한화꿈에그린 리모델링')],
-['네이버 이미지','사진만 모아 보기','https://search.naver.com/search.naver?where=image&query='+e(q)],
-['네이버 카페','지역 맘카페·인테리어 카페 글','https://search.naver.com/search.naver?where=article&query='+e('문현 꿈에그린 인테리어')],
-['인스타그램 #문현꿈에그린','해시태그 게시물','https://www.instagram.com/explore/tags/'+e('문현꿈에그린')+'/'],
-['인스타그램 #문현동한화꿈에그린','해시태그 게시물','https://www.instagram.com/explore/tags/'+e('문현동한화꿈에그린')+'/'],
-['오늘의집','집들이·시공 사례 검색','https://ohou.se/search/index?query='+e('문현 꿈에그린')],
-['유튜브','시공 전후 영상','https://www.youtube.com/results?search_query='+e(q)],
-['Daum 카페·블로그','다음 통합검색','https://search.daum.net/search?w=tot&q='+e(q)],
-['구글 이미지','전체 웹 이미지 검색','https://www.google.com/search?tbm=isch&q='+e('문현동 한화꿈에그린 인테리어')]
+['네이버 블로그','시공 후기 전체','https://search.naver.com/search.naver?where=blog&query='+e(q)],
+['네이버 이미지','사진만 보기','https://search.naver.com/search.naver?where=image&query='+e(q)],
+['네이버 카페','지역 카페 글','https://search.naver.com/search.naver?where=article&query='+e('문현 꿈에그린 인테리어')],
+['인스타그램 #문현꿈에그린','해시태그','https://www.instagram.com/explore/tags/'+e('문현꿈에그린')+'/'],
+['인스타그램 #문현동한화꿈에그린','해시태그','https://www.instagram.com/explore/tags/'+e('문현동한화꿈에그린')+'/'],
+['오늘의집','집들이·시공 사례','https://ohou.se/search/index?query='+e('문현 꿈에그린')],
+['유튜브','시공 영상','https://www.youtube.com/results?search_query='+e(q)]
 ];
-document.getElementById('go').innerHTML=go.map(([t,s,u])=>`<a class="go" href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${s}</span></a>`).join('');
-const refs=[
-['문현동 태영데시앙 42평 모던 인테리어','문현동 · 한샘','빌트인 가전장으로 주방 수납을 넓힌 사례','https://mall.hanssem.com/homeIdeaMain/contents/homeIdeaDetail.do?seq=24680'],
-['문현동 벽산한성기린 31평 3D 제안','문현동 · 업체 블로그','전체 철거 올리모델링 제안 (업체 홍보글)','https://www.keyzard.cc/wjsthfdlek/nb/223897923668'],
-['청라 한화꿈에그린 30평대 올수리 후기','인천 · 오늘의집','종합리모델링 시공 후기','https://ohou.se/experts/review/28431'],
-['다산 한화꿈에그린 34평 리모델링','남양주 · 업체','철거·목공·욕실·타일, 전후 사진, 4,029만원','https://www.dohere.co.kr/bbs/board.php?bo_table=m03_01&wr_id=223'],
-['어진마을 한화꿈에그린 46평 A타입','인천 · 오늘의집','라운딩 처리, 포세린 욕실','https://contents.ohou.se/projects/131759'],
-['어진마을 한화꿈에그린 56평','인천 · 오늘의집','템바보드 아트월, 강마루','https://contents.ohou.se/projects/137152'],
-['중계동 한화꿈에그린 포트폴리오','서울 · Daum 부동산','주방·붙박이장·현관 사진, 85㎡ 2,800~3,200만원','https://interior.realestate.daum.net/asp/portfolio/imgsearch/View.do?lnb=1&r_seq=2094'],
-['한화꿈에그린 33평 시공 전후 비교','인천 · 유튜브','중문 추가, 아치형 TV벽','https://www.youtube.com/watch?v=Pd0AIhS5lAs'],
-['34평 올수리 후기 (견적 엑셀 공유)','일반 · 월부','총 3,500만원, 문·필름·페인트별 견적 차이','https://weolbu.com/community/2119538']
-];
-document.getElementById('refs').innerHTML=refs.map(([t,w,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a><span class="tag">${w}</span><div style="color:var(--mute);font-size:15px">${d}</div></li>`).join('');
+$('go').innerHTML=go.map(([t,s,u])=>`<a class="go" href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${s}</span></a>`).join('');
+
+let all=[],view=[],idx=0,filter='all';
+const key=d=>d.replace(/\D/g,'');
+function render(){
+  const posts=new Map();
+  for(const p of all){
+    if(filter==='plan'&&!p.plan)continue;
+    if(filter!=='all'&&filter!=='plan'&&p.writer!==filter)continue;
+    if(!posts.has(p.link))posts.set(p.link,{t:p.title,w:p.writer,d:p.date,link:p.link,ph:[]});
+    posts.get(p.link).ph.push(p);
+  }
+  const arr=[...posts.values()].sort((a,b)=>key(b.d).localeCompare(key(a.d)));
+  view=arr.flatMap(x=>x.ph);
+  let n=0;
+  $('list').innerHTML=arr.map(x=>`<article class="post"><div class="meta"><h2>${esc(x.t)}</h2></div>
+  <div class="meta"><small>${esc(x.w)} · ${esc(x.d)} · ${x.ph.length}장</small><a href="${esc(x.link)}" target="_blank" rel="noopener">원문 보기 ↗</a></div>
+  <div class="g${x.ph.every(p=>p.plan)?' plan':''}">${x.ph.map(p=>`<button data-i="${n++}" aria-label="${esc(x.t)} 사진 크게 보기"><img loading="lazy" src="img/${esc(p.h)}.jpg" alt="${esc(x.t)}" width="${p.w}" height="${p.hgt}"></button>`).join('')}</div></article>`).join('')||'<p style="padding:30px 0">해당하는 사진이 없습니다.</p>';
+}
+function open(i){idx=(i+view.length)%view.length;const p=view[idx];$('lbi').src='img/'+p.h+'.jpg';$('lbi').alt=p.title;
+  $('lbc').innerHTML=`${esc(p.writer)} · ${esc(p.date)} · ${idx+1} / ${view.length}<br><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a>`;
+  $('lb').classList.add('on');$('lbx').focus();}
+function close(){$('lb').classList.remove('on');}
+$('list').addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(b)open(+b.dataset.i)});
+$('hero').addEventListener('click',ev=>{const im=ev.target.closest('img[data-h]');if(!im)return;filter='all';setBar();render();open(view.findIndex(p=>p.h===im.dataset.h))});
+$('lbx').onclick=close;$('lbp').onclick=()=>open(idx-1);$('lbn').onclick=()=>open(idx+1);
+$('lb').addEventListener('click',ev=>{if(ev.target.id==='lb'||ev.target.tagName==='FIGURE')close()});
+addEventListener('keydown',ev=>{if(!$('lb').classList.contains('on'))return;if(ev.key==='Escape')close();if(ev.key==='ArrowLeft')open(idx-1);if(ev.key==='ArrowRight')open(idx+1)});
+let tx=0;$('lb').addEventListener('touchstart',ev=>{tx=ev.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',ev=>{const d=ev.changedTouches[0].clientX-tx;if(Math.abs(d)>50)open(idx+(d<0?1:-1))});
+function setBar(){for(const b of $('bar').children)b.setAttribute('aria-pressed',b.dataset.f===filter)}
+$('bar').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;filter=b.dataset.f;setBar();render();});
+
+fetch('photos.json').then(r=>r.json()).then(d=>{
+  all=d;
+  const posts=new Set(d.map(p=>p.link)),firms=new Map();
+  for(const p of d)firms.set(p.writer,(firms.get(p.writer)||0)+1);
+  const yrs=d.map(p=>+p.date.slice(0,4)).filter(Boolean);
+  $('stats').innerHTML=[[d.length,'장의 사진'],[posts.size,'개 블로그 글'],[firms.size,'개 업체·작성자'],[Math.min(...yrs)+'–'+Math.max(...yrs),'게시 연도']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const pick=['philip_official','sunkim098007/224479324163','buza-interior','sji9937','ever_rich00/223541767230'];
+  const hero=pick.map(k=>d.find(p=>p.link.includes(k)&&p.w>p.hgt)).filter(Boolean);
+  for(const p of d){if(hero.length>=5)break;if(p.w>p.hgt&&!p.plan&&!hero.includes(p))hero.push(p);}
+  $('hero').innerHTML=hero.map(p=>`<img src="img/${esc(p.h)}.jpg" data-h="${esc(p.h)}" alt="${esc(p.title)}">`).join('');
+  const top=[...firms].sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('bar').innerHTML=`<button data-f="all">전체 ${d.length}</button><button data-f="plan">평면도</button>`+top.map(([w,n])=>`<button data-f="${esc(w)}">${esc(w.replace(/[「」\[\]]/g,'').slice(0,18))} ${n}</button>`).join('');
+  setBar();render();
+}).catch(()=>{$('list').innerHTML='<p style="padding:30px 0">사진 목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});
 }
 </script>
 </body>
